@@ -1,2 +1,5 @@
-## TELA INICIAL 
-## PRODUTOS
+## Início
+## Produtos
+## Carrinho 
+## Pagamentos
+## Informações
