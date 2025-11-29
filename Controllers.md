@@ -1,6 +1,7 @@
-## Início
-## Login e Cadastro
-## Produtos
-## Carrinho 
-## Pagamentos
-## Informações
+## AdminController
+## CarrinhoController
+## HomeController
+## LojaController
+## ProdutoController
+## UsuarioController
+## PedidoController
