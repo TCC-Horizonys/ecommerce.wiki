@@ -14,6 +14,42 @@
 * Na ação Editar (POST), ele recebe o id do pedido e o novo status_Pedido, busca o pedido pelo id para validar se ele existe e, se o status foi informado, chama o repositório para atualizar o status desse pedido no banco de dados. Depois da atualização, ele redireciona de volta para a tela de Detalhes do próprio pedido, já com o novo status aplicado.
 
 ## CarrinhoController
+<img width="578" height="481" alt="image" src="https://github.com/user-attachments/assets/0c82bc12-c221-4f33-87d4-bf7f3a40d485" />
+<img width="675" height="467" alt="image" src="https://github.com/user-attachments/assets/1ec555ac-585b-4342-87ca-a5e640fe0ad6" />
+<img width="660" height="386" alt="image" src="https://github.com/user-attachments/assets/701f2533-1084-467d-9a71-daf44d1bb478" />
+<img width="740" height="446" alt="image" src="https://github.com/user-attachments/assets/34843479-0561-482d-a6a5-d465483eb087" />
+<img width="788" height="492" alt="image" src="https://github.com/user-attachments/assets/e1454030-ce6e-493c-a6e0-ab960290f767" />
+<img width="684" height="440" alt="image" src="https://github.com/user-attachments/assets/85de4d4d-a811-4851-981a-8b4bab5a4a2f" />
+<img width="706" height="522" alt="image" src="https://github.com/user-attachments/assets/2fc9bbc5-a449-443e-9705-44175614083d" />
+<img width="591" height="442" alt="image" src="https://github.com/user-attachments/assets/b9288067-4da9-40b9-a0d9-4afe24a56cce" />
+<img width="687" height="444" alt="image" src="https://github.com/user-attachments/assets/f6157f7d-1a0b-4ec7-aadf-9adcd80ef5b9" />
+<img width="510" height="374" alt="image" src="https://github.com/user-attachments/assets/cbf15fae-6458-4d4a-90de-d518db04a93c" />
+<img width="493" height="500" alt="image" src="https://github.com/user-attachments/assets/63f0e92d-4c72-485e-8d12-7af3de217ae2" />
+
+<br>Esse controller é o responsável por todo o fluxo de carrinho e fechamento de pedido da loja.<br>
+
+* Ele recebe IProdutoRepository, IPedidoRepository e CarrinhoRepository por injeção de dependência. Usa o AuxiliarCarrinho para ler e salvar o carrinho em cookies, e usa a Session para identificar o usuário logado quando precisa de endereços, cartões ou finalizar o pedido.
+
+* Na ação Index ele monta a visão básica do carrinho: carrega os itens a partir dos cookies, garante que cada item tenha uma imagem, calcula subtotal e taxa de entrega fixa, e devolve um modelo Carrinho para a view.
+
+* Na ação Infos (GET) ele exige que o usuário esteja logado (verifica UsuarioId na Session). Depois carrega novamente os itens do carrinho, calcula subtotal e taxa de entrega, busca no banco os endereços e cartões já cadastrados do usuário e monta um Carrinho com itens, lista de endereços, lista de cartões e objetos vazios para NovoEndereco e NovoCartao. Essa tela é o “checkout”, onde o usuário escolhe endereço e pagamento.
+
+* Na ação Adicionar ele recebe o id do produto, valida se o produto existe, lê o carrinho atual, soma a quantidade do produto no mapa de itens e salva tudo de volta em cookie. No final redireciona para Index ou Infos conforme o parâmetro next, permitindo adicionar produtos tanto da listagem quanto do checkout.
+
+* Na ação FinalizarPedido ele fecha o pedido de fato. Primeiro valida se foi escolhido um método de pagamento, verifica se há usuário logado e se o carrinho possui itens. Depois trata o endereço: se não foi selecionado um endereço existente, ele verifica se o usuário preencheu algum campo, cria um novo endereço (com dados informados ou, se estiver tudo em branco, um endereço “genérico”), grava no banco e recupera o Id para associar ao pedido. Em seguida calcula subtotal, taxa de entrega, valor total (aplicando desconto de 5% para Pix), decide se haverá CartaoId ou não e cria o objeto Pedido com itens, endereço, método de pagamento e status “Aguardando Pagamento”. Tenta gravar no banco com AdicionarPedido, limpa o carrinho nos cookies e redireciona para a tela de Pix ou para a confirmação de cartão, conforme o método escolhido.
+
+* Na ação Pix (GET) ele garante usuário logado, busca o pedido pelo id, carrega os itens desse pedido, calcula subtotal e usa a taxa e valor total do próprio pedido. Também carrega endereços e cartões do usuário e monta um Carrinho específico para a tela de pagamento Pix, incluindo método de pagamento, data de criação e data de expiração (30 minutos depois). Gera um código Pix fictício em ViewBag.CodigoPix e passa o pedidoId para a view.
+
+* Na ação ConfirmarPagamento ele confirma o pagamento via Pix: garante usuário logado, busca o pedido, altera o status de pagamento para “Pago” e grava a DataPagamento. Se o update no banco falhar, retorna para a tela de Pix com erro; se der certo, grava mensagem de sucesso e redireciona para a Home.
+
+* Na ação ConfirmarCartao (GET) ele monta o resumo para confirmação do pagamento com cartão: carrega o pedido, monta um Carrinho apenas com os itens do pedido, subtotal, taxa e CartaoSelecionadoId, guarda o pedidoId em ViewBag e envia para a view.
+
+* Na ação ConfirmarPagamentoCartao ele faz a confirmação do pagamento com cartão: garante usuário logado, busca o pedido, muda o status para “Pago”, grava DataPagamento, atualiza o banco e, se tudo der certo, redireciona para a Home com mensagem de sucesso; se não, volta para ConfirmarCartao com erro.
+
+* A ação ConfirmPag apenas recebe o pedidoId, coloca em ViewBag e retorna a view de confirmação simples.
+
+* O método privado DetectarBandeiraCartao recebe o número do cartão, limpa para deixar só dígitos e identifica a bandeira com base em prefixos (Elo, American Express, Hipercard, Mastercard, Visa). Esse método é usado na gravação de cartões para preencher automaticamente a bandeira.
+
 
 ## HomeController
 <img width="593" height="317" alt="image" src="https://github.com/user-attachments/assets/b99e9e8a-f6a6-46f8-b84a-5f9624a78e20" />
