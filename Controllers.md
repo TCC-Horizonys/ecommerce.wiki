@@ -14,6 +14,7 @@
 * Na ação Editar (POST), ele recebe o id do pedido e o novo status_Pedido, busca o pedido pelo id para validar se ele existe e, se o status foi informado, chama o repositório para atualizar o status desse pedido no banco de dados. Depois da atualização, ele redireciona de volta para a tela de Detalhes do próprio pedido, já com o novo status aplicado.
 
 ## CarrinhoController
+
 ## HomeController
 <img width="593" height="317" alt="image" src="https://github.com/user-attachments/assets/b99e9e8a-f6a6-46f8-b84a-5f9624a78e20" />
 <img width="823" height="267" alt="image" src="https://github.com/user-attachments/assets/e40dc4d3-2448-474a-ba6f-f32415ea5d99" />
@@ -25,6 +26,20 @@
 * A ação Error cria um ErrorViewModel com o RequestId da requisição atual e retorna a view de erro. Ela está anotada com [ResponseCache(... NoStore = true)] para garantir que a página de erro não seja cacheada.
 
 ## LojaController
+<img width="648" height="203" alt="image" src="https://github.com/user-attachments/assets/e7931f8e-206e-4808-8ce0-f18496a592f7" />
+<img width="560" height="379" alt="image" src="https://github.com/user-attachments/assets/9e761d90-b4f3-46e1-8387-858ce8933e1e" />
+<img width="694" height="313" alt="image" src="https://github.com/user-attachments/assets/7bb4a08a-dd48-44fe-9614-629604e92a4a" />
+
+<br>Esse controller é o responsável pela parte de listagem e navegação de produtos dentro da loja.<br>
+
+* Ele recebe um IProdutoRepository via injeção de dependência e armazena em _produtoRepository, que é utilizado para buscar os produtos e as categorias no banco. Também define um tamanho fixo de página (pagTam = 8**) para fazer paginação na listagem.
+
+* Na ação Index, ele chama ProdutosOrdenados() no repositório para buscar os produtos já ordenados (por exemplo, por nome, categoria ou outro critério definido no repositório). Em seguida, aplica a paginação com base no parâmetro pagIndex, calcula o total de páginas e monta a lista de produtos da página atual usando Skip/Take. Por fim, envia para a view a lista de produtos paginados, o índice da página (PagIndex) e o total de páginas (TotalPag) via ViewData.
+
+* Na ação Detalhes, ele recebe o id do produto, busca o produto correspondente com ProdutosPorId(id) e, se não encontrar nada, redireciona para a ação Index. Quando o produto existe, retorna a view com esse produto carregado, que será exibido na tela de detalhes.
+
+* Na ação Filtro, ele chama ObterCategoriasTipos() no repositório para buscar as categorias e tipos de produtos disponíveis e retorna esses dados para a view. Essa tela é utilizada para exibir as opções de filtro da loja (por exemplo, filtrar por categoria, tipo de produto etc.).
+
 ## ProdutoController
 ## UsuarioController
 ## PedidoController
