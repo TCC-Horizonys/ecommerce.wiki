@@ -1,1 +1,1 @@
-Welcome to the ecommerce wiki!
+O ecommerce **Antiquário D'Ouro** foi desenvolvido para venda de peças raras e exclusivas, com algum valor histórico. Nós, da empresa Horizonys, desenvolvemos esse projeto para melhor alcance de vendas para a empresa cliente. Esse sistema foi desenvolvido com AspNet Core MVC, junto as linguagens C#, HTML, CSS e Java Script. 
