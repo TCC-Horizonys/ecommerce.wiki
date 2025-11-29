@@ -41,5 +41,32 @@
 * Na ação Filtro, ele chama ObterCategoriasTipos() no repositório para buscar as categorias e tipos de produtos disponíveis e retorna esses dados para a view. Essa tela é utilizada para exibir as opções de filtro da loja (por exemplo, filtrar por categoria, tipo de produto etc.).
 
 ## ProdutoController
+
 ## UsuarioController
+<img width="493" height="173" alt="image" src="https://github.com/user-attachments/assets/6c24917a-738a-4309-861d-e0ca2e43ac1e" />
+<img width="636" height="491" alt="image" src="https://github.com/user-attachments/assets/7c17a372-86f0-4db9-b237-b79086f7610e" />
+<img width="381" height="171" alt="image" src="https://github.com/user-attachments/assets/e401d038-4c61-4529-b94c-eea33db7b04f" />
+<img width="645" height="355" alt="image" src="https://github.com/user-attachments/assets/46fb9bd4-5b09-429a-8607-3c5c9064ce88" />
+<img width="499" height="341" alt="image" src="https://github.com/user-attachments/assets/d199d528-846b-4804-8b42-1c15c449d9a4" />
+<img width="619" height="225" alt="image" src="https://github.com/user-attachments/assets/7bf0f5b2-3d09-485f-99b6-4a73d1b250fb" />
+<img width="621" height="526" alt="image" src="https://github.com/user-attachments/assets/fc14460c-3933-4315-9e05-8530ed256f4a" />
+<br>Esse controller é o responsável por todo o fluxo de autenticação e gerenciamento de dados do usuário na aplicação.<br>
+
+* Ele recebe um UsuarioRepository por injeção de dependência e utiliza esse repositório para registrar, consultar e atualizar informações de usuários no banco. O controle de quem está logado é feito via Session, onde são armazenados Id, nome, data de nascimento, e-mail e tipo de usuário.
+
+* Na ação Registrar (GET) ele apenas retorna a view de cadastro.
+Na ação Registrar (POST) ele valida o modelo recebido, chama o repositório para registrar o usuário e trata o caso em que já existe um usuário com o mesmo e-mail ou CPF. Quando o cadastro é bem-sucedido, ele já autentica o usuário preenchendo a Session e redireciona para a Home.
+
+* A ação Login (GET) exibe o formulário de login.
+Na ação Login (POST) ele valida os dados, consulta o repositório com e-mail e senha (ObterPorEmailESenha) e, se encontrar o usuário, grava os dados na Session e redireciona para a Home. Se as credenciais não forem válidas, retorna a view com uma mensagem de erro em ViewBag.ErrorMessage.
+
+* A ação Logout limpa toda a sessão do usuário e redireciona para a Index da Home, finalizando a sessão atual.
+
+* Na ação Perfil (GET) ele verifica se existe um usuário logado pela Session; se não houver, redireciona para Login. Em seguida, busca o usuário pelo Id, monta um objeto Perfil com os principais dados (nome, e-mail, telefone, CPF, tipo) e envia para a view.
+Na ação Perfil (POST) ele novamente confirma se há usuário logado, busca o registro no banco, remove máscara de CPF e telefone (deixando apenas dígitos), limpa e revalida o ModelState e, se tudo estiver correto, atualiza os dados no banco através de AtualizarPerfil. Após isso, exibe mensagem de sucesso ou erro em ViewBag.SuccessMessage ou ViewBag.ErrorMessage.
+
+* A ação Senha (GET) apenas retorna a view para troca de senha, inicializando um modelo SenhaNova.
+Na ação Senha (POST) ele garante que há um usuário logado, carrega o usuário pelo Id, valida o modelo, confere se a senha atual informada corresponde à senha armazenada e, se estiver correta, altera a senha no banco usando AtualizarSenha. Em caso de sucesso, redireciona para a ação Perfil; em caso de falha, retorna a view de senha com uma mensagem de erro em ViewBag.ErrorMessage.
+
+
 ## PedidoController
