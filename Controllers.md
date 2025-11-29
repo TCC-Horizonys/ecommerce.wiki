@@ -70,3 +70,11 @@ Na ação Senha (POST) ele garante que há um usuário logado, carrega o usuári
 
 
 ## PedidoController
+<img width="693" height="503" alt="image" src="https://github.com/user-attachments/assets/57a936ed-d750-492b-bd26-df8abc3f7407" />
+<img width="466" height="172" alt="image" src="https://github.com/user-attachments/assets/4ef62a66-cd79-4e5f-b44f-2f2f26715ee0" />
+<br> Esse controller é o responsável por exibir o histórico de pedidos do usuário logado e o detalhamento de cada pedido.<br>
+
+* Na ação Index ele pega o Id do usuário a partir da Session (UsuarioId). Se não houver usuário logado ou o Id não for válido, redireciona para a Home. Com o Id válido, ele busca todos os pedidos desse usuário no repositório (ObterPedidosDoUsuario) e aplica a paginação: garante que o pagIndex nunca seja menor que 1, calcula o total de páginas com base na quantidade de pedidos e no tamanho de página (pagTam) e monta a lista de pedidos da página atual usando Skip/Take. Em seguida, envia para a view a lista paginada, o índice da página (PagIndex) e o total de páginas (TotalPag). Caso ocorra alguma exceção no processo, ele adiciona uma mensagem de erro no ModelState e retorna uma view vazia com um modelo de lista de pedidos.
+
+* Na ação Detalhes ele recebe o id do pedido, busca o pedido completo (com itens e produtos) no repositório por meio de ObterPedidoPorIdAdm e, se não encontrar nada, redireciona para a Index. Quando o pedido existe, retorna a view com esse pedido para exibir os detalhes ao usuário.
+
