@@ -77,6 +77,30 @@
 * Na ação Filtro, ele chama ObterCategoriasTipos() no repositório para buscar as categorias e tipos de produtos disponíveis e retorna esses dados para a view. Essa tela é utilizada para exibir as opções de filtro da loja (por exemplo, filtrar por categoria, tipo de produto etc.).
 
 ## ProdutoController
+<img width="500" height="185" alt="image" src="https://github.com/user-attachments/assets/4b5f8f7e-0be0-4726-971a-694401620aee" />
+<img width="866" height="359" alt="image" src="https://github.com/user-attachments/assets/fddfcd5c-3bfe-442e-bf98-3e1a91ec65fc" />
+<img width="364" height="411" alt="image" src="https://github.com/user-attachments/assets/b40bc781-a95c-4f2b-8e01-425604359ded" />
+<img width="567" height="523" alt="image" src="https://github.com/user-attachments/assets/39dc27ff-bace-428c-87d8-37fc9023b7fa" />
+<img width="567" height="207" alt="image" src="https://github.com/user-attachments/assets/fadd2091-a6b0-486a-87a9-4e127a2b5b34" />
+<img width="616" height="524" alt="image" src="https://github.com/user-attachments/assets/6b2f51d3-c6e4-4e29-bcf9-9451660132d8" />
+<img width="752" height="482" alt="image" src="https://github.com/user-attachments/assets/ed6322d7-44f2-4b92-8175-8523b2514360" />
+<img width="639" height="384" alt="image" src="https://github.com/user-attachments/assets/02352f61-ef1b-41e2-b0ef-10dcdad83d6c" />
+
+<br>Esse controller é o responsável pelo gerenciamento de produtos na área administrativa do sistema.<br>
+
+* Ele recebe um IProdutoRepository por injeção de dependência e usa esse repositório para listar, criar, editar e excluir produtos. Também trabalha com paginação (pagTam = 5), busca, ordenação e manipulação de arquivos de imagem no disco (wwwroot/img).
+
+* Na ação Index ele lista os produtos para o admin. Primeiro busca todos os produtos já ordenados pelo repositório, depois aplica filtro de busca (por nome ou categoria, ignorando maiúsculas/minúsculas) se o parâmetro buscar for informado. Em seguida, aplica ordenação dinâmica com base nos parâmetros coluna e ordPor (Id, Nome, Categoria, Preco, Descricao, EstadoConservacao, DataCriada, asc/desc). Por fim, faz a paginação usando Skip/Take, calcula o total de páginas e envia para a view a lista paginada junto com PagIndex, TotalPag, buscar, coluna e ordPor via ViewData.
+
+* A ação Criar (GET) apenas retorna a view de cadastro de produto.
+Na ação Criar (POST) ele valida o modelo e garante que pelo menos uma imagem tenha sido enviada. Para cada imagem, ele salva o arquivo físico na pasta wwwroot/img com um nome único (Guid) e adiciona um registro em produto.Imagens com a url e a ordem. Depois disso, chama AdicionarProduto no repositório e redireciona para Index.
+
+* Na ação Editar (GET) ele busca o produto pelo id e, se não encontrar, volta para Index. Caso encontre, retorna a view de edição com o produto.
+Na ação Editar (POST) ele carrega o produto existente, garante que a pasta de imagens exista e parte das imagens atuais. Se tiver novas imagens no request, salva cada arquivo em wwwroot/img, gera um nome único e adiciona à coleção de ProdutoImagem mantendo a ordem. Depois atualiza o produto no banco via AtualizarProduto e redireciona para Index.
+
+* Na ação Deletar ele busca o produto pelo id; se não existir, só redireciona para Index. Se existir, percorre as imagens associadas, monta o caminho físico para cada arquivo em wwwroot e tenta apagar do disco, tratando eventuais erros no log. Em seguida, chama DeletarProduto no repositório para remover o produto (e suas imagens) do banco e volta para Index.
+
+* Na ação RemoverImagem ele recebe o id da imagem, busca a imagem no repositório, monta o caminho físico, tenta deletar o arquivo do disco e, em seguida, remove o registro da imagem no banco com DeletarImagem. Retorna um Json indicando sucesso ou erro, para ser usado em chamadas AJAX na tela de edição.
 
 ## UsuarioController
 <img width="493" height="173" alt="image" src="https://github.com/user-attachments/assets/6c24917a-738a-4309-861d-e0ca2e43ac1e" />
