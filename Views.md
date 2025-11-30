@@ -1,10 +1,29 @@
 ## Admin
-<h3>Detalhes</h3>
-<h3>Infos</h3>
+### Detalhes
+### Infos
 ## Carrinho
+### Cartao
+### ConfirmPag
+### Index
+### Infos
+### Pix
 ## Home
+### Index
 ## Loja 
+### Detalhes
+### Filtro
+### Index
 ## Produto
+### Criar 
+### Editar
+### Index
 ## Usuario
+### Login
+### Perfil
+### Cadastrar
+### Senha
 ## Pedido
+### Detalhes
+### Index
 ## Shared
+### _Layout
