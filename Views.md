@@ -9,6 +9,7 @@
   Exibe a lista de pedidos para o administrador, com paginação e acesso aos detalhes de cada pedido.
 
 * **Views/AdminPedido/Detalhes.cshtml**
+
   Renderizada por AdminPedidoController.Detalhes(int id).
   Mostra todas as informações de um pedido (dados do cliente, endereço, itens, totais) e permite alterar o status do pedido a partir da própria tela.
 
@@ -16,6 +17,8 @@
 ### Carrinho
 
 * **Views/Carrinho/Index.cshtml**
+<img width="800" height="457" alt="image" src="https://github.com/user-attachments/assets/8d70b1ce-a0b3-4d1a-9a2b-f5a723a6756c" />
+
   Renderizada por CarrinhoController.Index.
   Exibe o carrinho atual do usuário: itens, quantidades, subtotal e taxa de entrega calculados a partir dos itens armazenados em cookie.
 
@@ -29,10 +32,14 @@
   * visualiza o resumo do pedido antes de finalizar.
 
 * **Views/Carrinho/Pix.cshtml****
+<img width="484" height="171" alt="image" src="https://github.com/user-attachments/assets/7ac90542-d2ae-46ae-97d7-f708b76e29e1" />
+
   Renderizada por CarrinhoController.Pix(int pedidoId).
   Mostra as informações de pagamento via Pix, incluindo o código gerado e o tempo de expiração, além do resumo dos itens e do valor total.
 
 * **Views/Carrinho/ConfirmarCartao.cshtml**
+<img width="566" height="502" alt="image" src="https://github.com/user-attachments/assets/1efa380a-0afc-409c-b257-b4fdc9b15509" />
+
   Renderizada por CarrinhoController.ConfirmarCartao(int pedidoId).
   Mostra o resumo do pedido quando o pagamento é por cartão e permite a confirmação final antes da gravação do pagamento.
 
@@ -55,6 +62,8 @@
 * **Views/Loja/Filtro.cshtml**
   Renderizada por LojaController.Filtro.
   Tela para navegação de produtos usando filtros por categoria e tipo, baseada nas informações retornadas pelo repositório de produtos.
+<img width="756" height="265" alt="image" src="https://github.com/user-attachments/assets/e3d49ba8-673a-4d13-a3ae-1ab84050af87" />
+
 
 
 ### Produto (administração de produtos)
@@ -79,6 +88,8 @@
 ### Home
 
 * **Views/Home/Index.cshtml**
+<img width="734" height="389" alt="image" src="https://github.com/user-attachments/assets/d700815a-7f59-4fd9-baaf-e551e152cbfd" />
+
   Renderizada por HomeController.Index.
   Página inicial da aplicação, usada como entrada principal da vitrine de produtos.
 
@@ -90,6 +101,8 @@
 ### Usuario
 
 * **Views/Usuario/Login.cshtml**
+<img width="531" height="342" alt="image" src="https://github.com/user-attachments/assets/7cfc09d6-5310-4b64-88dc-989714e62413" />
+
   Renderizada por UsuarioController.Login (GET/POST).
   Tela onde o usuário informa e-mail e senha. Se as credenciais forem válidas, a controller autentica o usuário, grava os dados básicos na sessão (id, nome, e-mail, tipo) e redireciona para a Home.
 
@@ -120,4 +133,6 @@
 
 * **Views/Shared/_Layout.cshtml**
   Layout principal da aplicação. Define a estrutura base da página (cabeçalho, conteúdo, rodapé) e inclui os arquivos de estilo e script. Todas as views principais são renderizadas dentro deste layout.
+<img width="762" height="231" alt="image" src="https://github.com/user-attachments/assets/ddf5db32-27d5-4a05-8892-7c4e609d1ccc" />
+
 
