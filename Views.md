@@ -1,6 +1,6 @@
 - Esta seção descreve as views da aplicação e como elas se encaixam nos principais fluxos: loja, carrinho, conta do usuário e área administrativa.
 
-## Views 
+## Views do Ecommerce
 
 ### AdminPedido
 
