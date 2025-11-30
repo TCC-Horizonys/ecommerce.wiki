@@ -52,7 +52,7 @@
   Renderizada por LojaController.Detalhes(int id).
   Exibe os detalhes de um produto específico (informações, descrição, estado de conservação, imagens) e serve como ponto para adicionar o item ao carrinho.
 
-* **[text](url)**
+* **Views/Loja/Filtro.cshtml**
   Renderizada por LojaController.Filtro.
   Tela para navegação de produtos usando filtros por categoria e tipo, baseada nas informações retornadas pelo repositório de produtos.
 
